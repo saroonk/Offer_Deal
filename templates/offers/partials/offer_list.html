@@ -1,0 +1,67 @@
+{% for offer in offers %}
+<div class="col">
+    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden card-hover-effect"
+        style="transition: transform 0.2s;">
+        <!-- Image Area -->
+        <div class="position-relative" style="height: 180px; background-color: #eee;">
+            {% if offer.image %}
+            <img src="{{ offer.image.url }}" class="w-100 h-100 object-fit-cover" alt="{{ offer.product_name }}">
+            {% elif 'food' in offer.category.name|lower %}
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop"
+                class="w-100 h-100 object-fit-cover" alt="{{ offer.product_name }}">
+            {% elif 'shoe' in offer.category.name|lower or 'fashion' in offer.category.name|lower %}
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop"
+                class="w-100 h-100 object-fit-cover" alt="{{ offer.product_name }}">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070&auto=format&fit=crop"
+                class="w-100 h-100 object-fit-cover" alt="{{ offer.product_name }}">
+            {% endif %}
+
+            <span
+                class="badge bg-white text-dark position-absolute top-0 start-0 m-3 shadow-sm rounded-pill px-3 py-2 fw-bold"
+                style="font-size: 0.75rem;">
+                <i class="bi bi-tag-fill me-1"></i> {{ offer.category.name }}
+            </span>
+
+            <span class="badge bg-danger position-absolute top-0 end-0 m-3 shadow-sm rounded-pill px-3 py-2 fw-bold">
+                -{{ offer.discount_percentage }}%
+            </span>
+        </div>
+
+        <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-2 text-truncate">{{ offer.product_name }}</h5>
+            <p class="text-muted small mb-3"><i class="bi bi-shop me-1"></i> {{ offer.shop_name }}</p>
+
+            <div class="d-flex justify-content-between align-items-end mt-4">
+                <div>
+                    <small class="text-muted text-decoration-line-through d-block mb-0" style="font-size: 0.8rem;">
+                        ${{ offer.original_price }}</small>
+                    <span class="fw-bolder fs-4">${{ offer.offer_price }}</span>
+                </div>
+                <a href="{% url 'offer_detail' offer.pk %}"
+                    class="btn btn-warning rounded-circle p-0 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 40px; height: 40px; background-color: var(--primary-yellow) !important; border:none;">
+                    <i class="bi bi-arrow-right" style="font-size: 1.2rem;"></i>
+                </a>
+            </div>
+        </div>
+        <div class="card-footer bg-white border-0 px-4 pb-4 pt-0 d-flex justify-content-between align-items-center">
+            <small class="text-muted" style="font-size: 0.75rem;">
+                <i class="bi bi-geo-alt-fill me-1"></i> {{ offer.location }}
+            </small>
+            <small class="text-danger fw-bold" style="font-size: 0.75rem;">
+                <i class="bi bi-clock me-1"></i> {{ offer.due_date|timeuntil }} left
+            </small>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="col-12 py-5 text-center">
+    <div class="py-5">
+        <i class="bi bi-search display-1 text-muted opacity-25"></i>
+        <h3 class="mt-3 fw-bold">No offers found</h3>
+        <p class="text-muted">Try changing category or clearing filters</p>
+        <a href="{% url 'home' %}" class="btn btn-primary mt-3">Clear Filters</a>
+    </div>
+</div>
+{% endfor %}

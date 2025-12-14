@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center mb-5 bg-white rounded-5 p-4 p-md-5 mx-0 shadow-sm position-relative overflow-hidden">
+    <div class="col-lg-6 position-relative z-1">
+        <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold"
+            style="background-color:#FFF8DC !important; color:#856404 !important; letter-spacing:1px; font-size:0.7rem;"><i
+                class="bi bi-fire me-1"></i> HOT DEALS TODAY</span>
+        <h1 class="display-4 fw-bolder mb-3" style="font-weight: 800; letter-spacing: -1px; line-height: 1.1;">Discover
+            the Best <br>Local Deals Near You</h1>
+        <p class="lead text-muted mb-4 opacity-75" style="max-width: 90%;">Save money at your favorite local spots. From
+            restaurants to retail, find exclusive offers curated just for you.</p>
+        <div class="d-flex gap-3">
+            <a href="#offers-section" class="btn btn-primary btn-lg rounded-pill px-4 d-flex align-items-center">Start
+                Saving <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="{% url 'how_it_works' %}" class="btn btn-outline-dark btn-lg rounded-pill px-4">How it works</a>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block position-relative">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop"
+            class="img-fluid rounded-4 shadow-sm" style="object-fit: cover; height: 350px; width: 100%;" alt="Shopping">
+
+        <div class="bg-white p-3 rounded-4 shadow position-absolute bottom-0 start-0 mb-4 ms-4"
+            style="min-width: 160px;">
+            <div class="d-flex align-items-center">
+                <div class="bg-light rounded-circle p-2 me-3"
+                    style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background-color: #E8F5E9 !important;">
+                    <span class="fw-bold text-success">%</span>
+                </div>
+                <div style="line-height:1.2;">
+                    <small class="text-muted d-block" style="font-size:0.7rem;">Avg. Savings</small>
+                    <span class="fw-bold fs-5">$45.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="offers-section">
+    <!-- Sidebar Filters -->
+    <div class="col-lg-3 mb-4">
+        <div class="bg-white p-4 rounded-4 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Categories</h5>
+                <a href="{% url 'home' %}" class="text-muted small text-decoration-none">Clear</a>
+            </div>
+
+            <form id="filter-form">
+                <div class="mb-4">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="category" id="cat_all" value="" 
+                        {% if not request.GET.category %}checked{% endif %}>
+                        <label class="form-check-label fw-bold" for="cat_all">All Offers</label>
+                    </div>
+
+
+                    {% for cat in categories %}
+                    <div class="form-check mb-2">
+    <input class="form-check-input"
+           type="radio"
+           name="category"
+           value="{{ cat.id }}"
+           {% if request.GET.category == cat.id|stringformat:"s" %}checked{% endif %}
+           onchange="this.form.submit()">
+                        <label class="form-check-label text-muted">
+                            {{ cat.name }}
+                        </label>
+                    </div>
+                    {% endfor %}
+
+
+                </div>
+            </form>
+
+
+
+        </div>
+    </div>
+
+    <!-- Offers Grid -->
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">Latest Offers</h3>
+            <div class="text-muted">
+                <i class="bi bi-grid-fill me-2 text-dark"></i>
+                <i class="bi bi-list"></i>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="offers-grid-container">
+            {% include 'offers/partials/offer_list.html' %}
+        </div>
+
+        <div class="text-center mt-5">
+            <button id="load-more-btn" class="btn btn-white border shadow-sm rounded-pill px-4 py-2 fw-bold" 
+            {% if not offers.has_next %}style="display: none;" {% endif %} 
+            {% if offers.has_next %}data-next-page="{{ offers.next_page_number }}" {% endif %}>
+                Load More Offers <i class="bi bi-chevron-down ms-1"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const filterForm = document.getElementById('filter-form');
+        const radios = filterForm.querySelectorAll('input[type=radio]');
+        const gridContainer = document.getElementById('offers-grid-container');
+        const loadMoreBtn = document.getElementById('load-more-btn');
+
+        // Function to update Load More button visibility
+        function updateLoadMoreButton(hasNext, nextPage) {
+            if (hasNext && hasNext !== 'False') {
+                loadMoreBtn.style.display = 'inline-block';
+                loadMoreBtn.dataset.nextPage = nextPage;
+            } else {
+                loadMoreBtn.style.display = 'none';
+            }
+        }
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', function () {
+                const categoryId = this.value;
+                const clickedRadio = this; // Store reference to the clicked radio
+                const url = new URL(window.location.href);
+                if (categoryId) {
+                    url.searchParams.set('category', categoryId);
+                } else {
+                    url.searchParams.delete('category');
+                }
+
+                // Reset to page 1 for filtering
+                url.searchParams.delete('page');
+
+                // Update URL without reload
+                window.history.pushState({}, '', url);
+
+                // Fetch new data
+                fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                    .then(response => response.text())
+                    .then(html => {
+                        gridContainer.innerHTML = html;
+                        // Ensure the clicked radio stays checked
+                        clickedRadio.checked = true;
+                        // Hide Load More button when filtering (will show on next full page load if needed)
+                        if (loadMoreBtn) {
+                            loadMoreBtn.style.display = 'none';
+                        }
+                    })
+                    .catch(error => console.error('Error loading offers:', error));
+            });
+        });
+
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener('click', function () {
+                const nextPage = this.dataset.nextPage;
+                const url = new URL(window.location.href);
+                url.searchParams.set('page', nextPage);
+
+                fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                    .then(response => response.text())
+                    .then(html => {
+                        // We need to parse valid items from the html
+                        // But simpler: just append the html
+                        gridContainer.insertAdjacentHTML('beforeend', html);
+
+                        // Update next page logic - this is tricky without JSON response.
+                        // Increment page number locally
+                        const next = parseInt(nextPage) + 1;
+                        this.dataset.nextPage = next;
+
+                        // Ideally we should check if the response was empty or check 'has_next' value from response.
+                        // For now, if response is small (empty message), hide button.
+                        if (html.includes('No offers found')) {
+                            this.style.display = 'none';
+                            // Remove the "No offers" message appended
+                            gridContainer.lastElementChild.remove();
+                        }
+                    })
+                    .catch(error => console.error('Error loading more:', error));
+            });
+        }
+    });
+</script>
+{% endblock %}

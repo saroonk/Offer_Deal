@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<!-- Open Graph Meta Tags for Social Media Sharing -->
+<meta property="og:title"
+    content="{{ offer.product_name }} - {{ offer.discount_percentage }}% OFF at {{ offer.shop_name }}">
+<meta property="og:description"
+    content="{{ offer.description|default:'Amazing deal! Get '|add:offer.discount_percentage|add:'% OFF. Was $'|add:offer.original_price|add:' now only $'|add:offer.offer_price }}">
+<meta property="og:image"
+    content="{% if offer.image %}{{ request.scheme }}://{{ request.get_host }}{{ offer.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}/static/default-offer.jpg{% endif %}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{% url 'offer_detail' offer.pk %}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Offer Deal">
+<meta property="product:price:amount" content="{{ offer.offer_price }}">
+<meta property="product:price:currency" content="USD">
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ offer.product_name }} - {{ offer.discount_percentage }}% OFF">
+<meta name="twitter:description"
+    content="Get {{ offer.discount_percentage }}% OFF at {{ offer.shop_name }}. Was ${{ offer.original_price }}, now ${{ offer.offer_price }}!">
+<meta name="twitter:image"
+    content="{% if offer.image %}{{ request.scheme }}://{{ request.get_host }}{{ offer.image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}/static/default-offer.jpg{% endif %}">
+
+<!-- WhatsApp specific -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endblock %}
+
+{% block content %}
+<div class="row g-5">
+    <!-- Image Carousel -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div id="offerCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    {% if offer.image %}
+                    <div class="carousel-item active">
+                        <img src="{{ offer.image.url }}" class="d-block w-100 object-fit-cover" style="height: 500px;"
+                            alt="{{ offer.product_name }}">
+                    </div>
+                    {% else %}
+                    <div class="carousel-item active">
+                        <!-- Default placeholder if no image -->
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070&auto=format&fit=crop"
+                            class="d-block w-100 object-fit-cover" style="height: 500px;" alt="No Image">
+                    </div>
+                    {% endif %}
+
+                    {% if offer.image2 %}
+                    <div class="carousel-item">
+                        <img src="{{ offer.image2.url }}" class="d-block w-100 object-fit-cover" style="height: 500px;"
+                            alt="{{ offer.product_name }}">
+                    </div>
+                    {% endif %}
+
+                    {% if offer.image3 %}
+                    <div class="carousel-item">
+                        <img src="{{ offer.image3.url }}" class="d-block w-100 object-fit-cover" style="height: 500px;"
+                            alt="{{ offer.product_name }}">
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if offer.image2 or offer.image3 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#offerCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#offerCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="col-lg-6">
+        <div class="ps-lg-4">
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3">
+                {{ offer.category.name}}</span>
+            <span class="badge bg-danger px-3 py-2 rounded-pill fw-bold mb-3">-{{ offer.discount_percentage }}%
+                OFF</span>
+
+            <h1 class="display-5 fw-bold mb-2">{{ offer.product_name }}</h1>
+            <h4 class="text-muted mb-4"><i class="bi bi-shop me-2"></i>{{ offer.shop_name }}</h4>
+
+            <div class="d-flex align-items-end mb-4">
+                <span class="text-muted text-decoration-line-through fs-4 me-3">${{ offer.original_price }}</span>
+                <span class="display-4 fw-bold text-dark">${{ offer.offer_price }}</span>
+            </div>
+
+            <p class="lead text-muted mb-5">{{ offer.description|default:"No description provided." }}</p>
+
+            <div class="row g-3 mb-5">
+                <div class="col-6">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light p-3 rounded-circle me-3">
+                            <i class="bi bi-geo-alt-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">Location</small>
+                            <span class="fw-bold">{{ offer.location }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light p-3 rounded-circle me-3">
+                            <i class="bi bi-clock-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">Valid Until</small>
+                            <span class="fw-bold">{{ offer.due_date|date:"M d, Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3">
+                <button class="btn btn-primary btn-lg rounded-pill px-5 fw-bold flex-grow-1">Get Deal</button>
+                <button id="shareBtn" class="btn btn-outline-dark btn-lg rounded-pill px-4" title="Share on WhatsApp">
+                    <i class="bi bi-share-fill"></i>
+                </button>
+            </div>
+
+            {% if user == offer.user %}
+            <div class="mt-4 pt-4 border-top">
+                <a href="{% url 'edit_offer' offer.pk %}" class="btn btn-sm btn-outline-primary me-2">Edit Offer</a>
+                <a href="{% url 'delete_offer' offer.pk %}" class="btn btn-sm btn-outline-danger">Delete Offer</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const shareBtn = document.getElementById('shareBtn');
+
+        shareBtn.addEventListener('click', function () {
+            // Get the current page URL
+            const currentUrl = window.location.href;
+
+            // Create the share message
+            const message = `🎉 Amazing Deal Alert! 🎉\n\n` +
+                `*{{ offer.product_name|escapejs }}* at {{ offer.shop_name|escapejs }}\n\n` +
+                `💰 Get {{ offer.discount_percentage }}% OFF!\n` +
+                `Was: ${{ offer.original_price }}\n` +
+                `Now: ${{ offer.offer_price }}\n\n` +
+                `📍 Location: {{ offer.location|escapejs }}\n` +
+                `⏰ Valid until: {{ offer.due_date|date:"M d, Y" }}\n\n` +
+                `Check it out: ${currentUrl}`;
+
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // Create WhatsApp share URL
+            const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+
+            // Open WhatsApp in a new window
+            window.open(whatsappUrl, '_blank');
+        });
+    });
+</script>
+{% endblock %}

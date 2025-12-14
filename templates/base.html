@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer Deal - {% block title %}Home{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-yellow: #FFFF00;
+            /* Vibrant Yellow from mockup */
+            --primary-yellow-hover: #E6E600;
+            --dark-text: #111111;
+            --light-text: #666666;
+            --bg-color: #FAFAFA;
+            --card-border-radius: 16px;
+            --btn-border-radius: 50px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: white;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark-text) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-yellow);
+            font-size: 1.2rem;
+            /* Adjusted size */
+            background: black;
+            /* Icon background based on logo logic usually, but let's keep simple or just colored icon */
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+        }
+
+        .search-bar-container {
+            background: #F3F4F6;
+            border-radius: var(--btn-border-radius);
+            padding: 0.5rem 1rem;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar-container input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--dark-text);
+        }
+
+        .search-bar-container i {
+            color: #9CA3AF;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark-text) !important;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+            color: black;
+            font-weight: 700;
+            border-radius: var(--btn-border-radius);
+            padding: 0.6rem 1.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-yellow-hover);
+            border-color: var(--primary-yellow-hover);
+            color: black;
+        }
+
+        .btn-outline-dark {
+            border-radius: var(--btn-border-radius);
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+        }
+
+        /* Global Overrides */
+        .form-control,
+        .form-select {
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            border-color: #eee;
+            background-color: #fff;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 4px rgba(255, 255, 0, 0.15);
+        }
+
+        footer h6 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: var(--light-text);
+            display: block;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        footer a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .btn-floating-action {
+            background: var(--primary-yellow);
+            color: black;
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            text-decoration: none;
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+
+        .btn-floating-action span {
+            margin-left: 8px;
+            display: none;
+        }
+
+        .btn-floating-action:hover {
+            transform: scale(1.05);
+            width: auto;
+            padding: 0 20px;
+        }
+
+        .btn-floating-action:hover span {
+            display: inline;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <span
+                    style="background:black; color:yellow; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center;"><i
+                        class="bi bi-tag-fill" style="font-size:0.8rem; color:yellow; background:none;"></i></span>
+                Offer Deal
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Centered Search -->
+                <div class="mx-auto d-none d-lg-block">
+                    <form action="{% url 'home' %}" method="get" class="search-bar-container">
+                        <i class="bi bi-search me-2"></i>
+                        <input type="text" name="q" placeholder="Search pizza, shoes, services..."
+                            value="{{ request.GET.q|default:'' }}">
+                    </form>
+                </div>
+
+                <!-- Right Side Info & Auth -->
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+
+
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold" href="#" data-bs-toggle="dropdown">
+                            {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4">
+                            <li><a class="dropdown-item" href="{% url 'my_offers' %}">My Offers</a></li>
+                            <li><a class="dropdown-item" href="{% url 'add_offer' %}">Post Offer</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <form action="{% url 'logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger">Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="{% url 'login' %}">Log in</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" href="{% url 'register' %}">Sign up</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4" style="min-height: 80vh;">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm border-0 rounded-4"
+            role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Floating Action for Mobile/Quick Access -->
+    {% if user.is_authenticated %}
+    <a href="{% url 'add_offer' %}" class="btn-floating-action">
+        <i class="bi bi-plus-lg"></i> <span>Post Offer</span>
+    </a>
+    {% endif %}
+
+    <footer class="bg-white py-5 mt-5 border-top">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a class="navbar-brand mb-3" href="#">
+                        <span
+                            style="background:black; color:yellow; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center;"><i
+                                class="bi bi-tag-fill"
+                                style="font-size:0.8rem; color:yellow; background:none;"></i></span>
+                        Offer Deal
+                    </a>
+                    <p class="text-muted small">Your daily source for the best local deals and savings.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Explore</h6>
+                    <a href="#">Categories</a>
+                    <a href="#">Locations</a>
+                    <a href="#">New Arrivals</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Business</h6>
+                    <a href="#">Post an Offer</a>
+                    <a href="#">Merchant Login</a>
+                    <a href="#">Success Stories</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Support</h6>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="row mt-5 pt-4 border-top">
+                <div class="col-12 text-muted small">
+                    &copy; 2024 Offer Deal Inc. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var inputs = document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea');
+            inputs.forEach(function (input) {
+                if (!input.classList.contains('form-control') && !input.classList.contains('form-select')) {
+                    input.classList.add('form-control');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

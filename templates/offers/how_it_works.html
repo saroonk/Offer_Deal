@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center text-center mb-5">
+    <div class="col-lg-8">
+        <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold"
+            style="background-color:#FFF8DC !important; color:#856404 !important; letter-spacing:1px; font-size:0.7rem;">SIMPLE
+            GUIDE</span>
+        <h1 class="display-4 fw-bolder mb-3">How Offer Deal Works</h1>
+        <p class="lead text-muted opacity-75">Start saving money or growing your business in 3 simple steps.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4 text-center">
+        <div class="bg-white p-5 rounded-4 shadow-sm h-100">
+            <div class="bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px;">
+                <i class="bi bi-search display-6 text-warning"></i>
+            </div>
+            <h3 class="fw-bold mb-3">1. Discover</h3>
+            <p class="text-muted">Browse through hundreds of local offers in categories like food, fashion, and
+                electronics.</p>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="bg-white p-5 rounded-4 shadow-sm h-100">
+            <div class="bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px;">
+                <i class="bi bi-tag-fill display-6 text-warning"></i>
+            </div>
+            <h3 class="fw-bold mb-3">2. Get the Deal</h3>
+            <p class="text-muted">Find a deal you like? Visit the store or follow the instructions to redeem the offer.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="bg-white p-5 rounded-4 shadow-sm h-100">
+            <div class="bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px;">
+                <i class="bi bi-emoji-smile-fill display-6 text-warning"></i>
+            </div>
+            <h3 class="fw-bold mb-3">3. Enjoy Savings</h3>
+            <p class="text-muted">Pay less and enjoy more. Support local businesses while saving money on your
+                purchases.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center text-center">
+    <div class="col-lg-6">
+        <div class="bg-white p-5 rounded-4 shadow-sm">
+            <h3 class="fw-bold mb-3">Are you a Business Owner?</h3>
+            <p class="text-muted mb-4">Post your offers today and reach thousands of local customers instantly.</p>
+            <a href="{% url 'add_offer' %}" class="btn btn-primary btn-lg rounded-pill px-5">Post an Offer Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
